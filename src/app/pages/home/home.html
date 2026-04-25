@@ -1,0 +1,81 @@
+<div class="page-wrapper home-container">
+    <div class="home-feed-col">
+        <!-- Create Post Widget -->
+        <div class="card create-post-widget"
+            style="margin-bottom: 2rem; padding: 1.25rem; border-radius: var(--radius-xl)">
+            <div style="display: flex; gap: 1rem; align-items: center">
+                <img *ngIf="auth.user?.photo" [src]="auth.user?.photo" alt="User"
+                    style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--bg-hover)" />
+                <div *ngIf="!auth.user?.photo"
+                    style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold">
+                    {{ getInitial(auth.user?.name) }}
+                </div>
+
+                <button (click)="openCreateModal()"
+                    style="flex: 1; text-align: left; padding: 1rem 1.5rem; background: #f0f2f5; border: none; border-radius: 50px; color: #65676B; font-size: 1.05rem; cursor: pointer; transition: background 0.2s; font-family: inherit"
+                    onmouseover="this.style.background='#e4e6e9'" onmouseout="this.style.background='#f0f2f5'">
+                    What's on your mind?
+                </button>
+            </div>
+
+            <div
+                style="display: flex; gap: 0.5rem; border-top: 1px solid var(--border-color); margin-top: 1rem; padding-top: 1rem">
+                <button class="btn btn-ghost" (click)="openCreateModal('photo')"
+                    style="flex: 1; color: var(--text-secondary); padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: var(--radius-lg); font-weight: 600">
+                    <lucide-icon name="image" [size]="22" color="#10b981"></lucide-icon> Photo/Video
+                </button>
+                <button class="btn btn-ghost" (click)="openCreateModal('feeling')"
+                    style="flex: 1; color: var(--text-secondary); padding: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: var(--radius-lg); font-weight: 600">
+                    <lucide-icon name="smile" [size]="22" color="#f59e0b"></lucide-icon> Feeling/Activity
+                </button>
+            </div>
+
+            <app-create-post-modal *ngIf="isCreateOpen" [startWithMode]="createModalMode"
+                (closeModal)="closeCreateModal()" (postCreated)="onPostCreated($event)"></app-create-post-modal>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="error" class="card text-center" style="padding: 3rem; color: var(--error)">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1rem">{{ error }}</h3>
+            <button class="btn btn-secondary" (click)="fetchPosts(1)">Try Again</button>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="posts-feed">
+            <app-skeletons *ngFor="let _ of dummyArray"></app-skeletons>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && !error && posts.length === 0" class="empty-state card">
+            <div class="empty-state-icon"><lucide-icon name="zap" [size]="32"></lucide-icon></div>
+            <h3>No posts yet</h3>
+            <p>Be the first to share something with the community!</p>
+        </div>
+
+        <!-- Posts Feed -->
+        <div *ngIf="!loading && !error && posts.length > 0" class="posts-feed">
+            <app-post-card *ngFor="let post of posts" [post]="post" (deleted)="handlePostDeleted($event)"
+                (updated)="handlePostUpdated($event)"></app-post-card>
+
+            <!-- Load More -->
+            <div *ngIf="hasMore" style="text-align: center; padding: 1.5rem 0">
+                <button class="btn btn-secondary"
+                    style="border-radius: var(--radius-full); padding: 0.75rem 2.5rem; font-weight: 600"
+                    (click)="loadMore()" [disabled]="loadingMore">
+                    <span *ngIf="loadingMore" class="spinner" style="width: 18px; height: 18px"></span>
+                    <span *ngIf="!loadingMore">&darr; Load More Posts</span>
+                </button>
+            </div>
+
+            <p *ngIf="!hasMore"
+                style="text-align: center; color: var(--text-muted); padding: 1.5rem 0; font-size: 0.9rem">
+                You've caught up! No more posts.
+            </p>
+        </div>
+    </div>
+
+    <!-- Right Sidebar Column -->
+    <div class="home-sidebar-col">
+        <app-suggested-friends></app-suggested-friends>
+    </div>
+</div>

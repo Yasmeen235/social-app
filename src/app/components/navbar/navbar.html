@@ -1,0 +1,102 @@
+<header class="top-nav">
+    <div class="top-nav-left">
+        <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+            <lucide-icon [name]="isMobileOpen ? 'x' : 'menu'" [size]="24"></lucide-icon>
+        </button>
+        <a routerLink="/" class="top-logo">
+            Linked-Posts
+        </a>
+    </div>
+
+    <div class="top-nav-center">
+        <div class="search-bar">
+            <lucide-icon name="search" class="search-icon" [size]="18"></lucide-icon>
+            <input type="text" placeholder="Search the professional network..." />
+        </div>
+    </div>
+
+    <div class="top-nav-right">
+        <a routerLink="/suggested-friends" class="icon-btn" title="People">
+            <lucide-icon name="users" [size]="22" color="var(--text-secondary)"></lucide-icon>
+        </a>
+        <a routerLink="/notifications" class="icon-btn" style="position: relative" title="Notifications">
+            <lucide-icon name="bell" [size]="22"
+                [color]="unreadCount > 0 ? 'var(--primary)' : 'var(--text-secondary)'"></lucide-icon>
+            <span *ngIf="unreadCount > 0" class="notification-badge">{{ unreadCount > 9 ? '9+' : unreadCount }}</span>
+        </a>
+        <button class="icon-btn" (click)="handleLogout()" title="Logout">
+            <lucide-icon name="log-out" [size]="22" color="var(--text-secondary)"></lucide-icon>
+        </button>
+        <a routerLink="/profile" class="top-avatar">
+            <img *ngIf="auth.user?.photo" [src]="auth.user?.photo" [alt]="auth.user?.name" />
+            <span *ngIf="!auth.user?.photo">{{ getInitial(auth.user?.name) }}</span>
+        </a>
+    </div>
+</header>
+
+<aside class="sidebar-nav" [ngClass]="{'open': isMobileOpen}">
+    <div class="sidebar-scrollable">
+        <div class="sidebar-user-block" style="display: flex; align-items: center; gap: 1rem">
+            <div
+                style="background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%); color: white; padding: 0.65rem; border-radius: 12px; display: flex; box-shadow: 0 4px 12px rgba(11, 87, 208, 0.25)">
+                <lucide-icon name="globe" [size]="22"></lucide-icon>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <h3 style="margin-bottom: 0.2rem; white-space: nowrap">Linked-Posts</h3>
+                <span>Professional Workspace</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a routerLink="/" class="sidebar-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                (click)="closeMobileMenu()">
+                <lucide-icon name="home" [size]="20"></lucide-icon> Home
+            </a>
+
+            <a routerLink="/profile" [queryParams]="{tab: 'posts', sidebar: 'profile'}" class="sidebar-link"
+                routerLinkActive="active" (click)="closeMobileMenu()">
+                <lucide-icon name="user" [size]="20"></lucide-icon> Profile
+            </a>
+
+            <a routerLink="/profile" [queryParams]="{tab: 'posts', sidebar: 'myposts'}" class="sidebar-link"
+                routerLinkActive="active" (click)="closeMobileMenu()">
+                <lucide-icon name="file-text" [size]="20"></lucide-icon> My Posts
+            </a>
+
+            <a routerLink="/suggested-friends" class="sidebar-link" routerLinkActive="active"
+                (click)="closeMobileMenu()">
+                <lucide-icon name="users" [size]="20"></lucide-icon> People
+            </a>
+
+            <a routerLink="/notifications" class="sidebar-link" routerLinkActive="active" (click)="closeMobileMenu()">
+                <lucide-icon name="bell" [size]="20"></lucide-icon> Notifications
+                <span *ngIf="unreadCount > 0" class="sidebar-badge">{{ unreadCount > 9 ? '9+' : unreadCount }}</span>
+            </a>
+
+            <a routerLink="/profile" [queryParams]="{tab: 'saved', sidebar: 'saved'}" class="sidebar-link"
+                routerLinkActive="active" (click)="closeMobileMenu()">
+                <lucide-icon name="bookmark" [size]="20"></lucide-icon> Saved
+            </a>
+
+            <button class="sidebar-link" (click)="openCreatePost()">
+                <lucide-icon name="plus-circle" [size]="20"></lucide-icon> Create Post
+            </button>
+
+            <a routerLink="/change-password" class="sidebar-link" routerLinkActive="active" (click)="closeMobileMenu()">
+                <lucide-icon name="settings" [size]="20"></lucide-icon> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-primary btn-block new-post-btn" (click)="openCreatePost()">
+                New Post
+            </button>
+        </div>
+    </div>
+</aside>
+
+<div *ngIf="isMobileOpen" class="mobile-overlay" (click)="closeMobileMenu()"></div>
+
+<!-- TODO: Implement app-create-post-modal -->
+<app-create-post-modal *ngIf="showCreate" (closeModal)="closeCreatePost()"
+    (postCreated)="onPostCreated()"></app-create-post-modal>

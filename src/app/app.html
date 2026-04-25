@@ -1,0 +1,7 @@
+<div [ngClass]="{'app-container': !isAuthPage}">
+  <app-navbar *ngIf="!isAuthPage"></app-navbar>
+
+  <main [ngClass]="{'main-content': !isAuthPage}">
+    <router-outlet></router-outlet>
+  </main>
+</div>

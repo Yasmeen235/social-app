@@ -1,0 +1,366 @@
+/* ═══════════════════════════════════════
+   CREATE POST MODAL
+═══════════════════════════════════════ */
+.create-post-modal {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    animation: slideUpFade 0.25s ease-out;
+    overflow: hidden;
+}
+
+/* Header */
+.cpm-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.cpm-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.cpm-header .likes-modal-close {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Author Row */
+.cpm-author-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 0.5rem;
+}
+
+.cpm-author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.cpm-author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cpm-author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.cpm-author-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+/* Privacy Button */
+.cpm-privacy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.cpm-privacy-btn:hover {
+    background: var(--border-color);
+}
+
+/* Privacy Menu */
+.cpm-privacy-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 200;
+    min-width: 260px;
+    overflow: hidden;
+    animation: slideDownFade 0.15s ease-out;
+}
+
+.cpm-privacy-menu-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1rem 0.4rem;
+}
+
+.cpm-privacy-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.cpm-privacy-option:hover {
+    background: var(--bg-hover);
+}
+
+.cpm-privacy-option.selected {
+    background: var(--primary-light);
+}
+
+.cpm-privacy-opt-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.cpm-privacy-option.selected .cpm-privacy-opt-icon {
+    background: var(--primary);
+    color: white;
+}
+
+.cpm-privacy-opt-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.cpm-privacy-opt-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cpm-privacy-opt-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.cpm-privacy-check {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Body */
+.cpm-body {
+    padding: 0.5rem 1.25rem 0;
+}
+
+.cpm-textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    background: transparent;
+    line-height: 1.6;
+    min-height: 90px;
+}
+
+.cpm-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Image Preview */
+.cpm-image-preview {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 0.75rem;
+    max-height: 240px;
+}
+
+.cpm-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cpm-remove-img {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s;
+}
+
+.cpm-remove-img:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+/* Add Row */
+.cpm-add-row {
+    display: flex;
+    align-items: center;
+    margin: 0.75rem 1.25rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    gap: 0.75rem;
+}
+
+.cpm-add-label {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.cpm-add-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.cpm-add-btn:hover {
+    background: var(--bg-hover);
+}
+
+/* Footer */
+.cpm-footer {
+    padding: 0.75rem 1.25rem 1.25rem;
+}
+
+.cpm-submit-btn {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ═══════════════════════════════════════
+   EDIT POST MODAL (reused styles)
+═══════════════════════════════════════ */
+.edit-post-modal {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    animation: slideUpFade 0.25s ease-out;
+    overflow: hidden;
+}
+
+/* Legacy kinetic class names – kept for EditPostModal fallback */
+.kinetic-modal {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 520px;
+}
+
+/* Emojis */
+.cpm-emojis-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--bg-hover);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0.75rem;
+    position: relative;
+    border: 1px solid var(--border-color);
+}
+
+.btn-emoji {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    transition: background 0.1s, transform 0.1s;
+    line-height: 1;
+}
+
+.btn-emoji:hover {
+    background: var(--bg-surface);
+    transform: scale(1.1);
+}
+
+.btn-emoji-close {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-emoji-close:hover {
+    background: var(--text-primary);
+}
+
+.cpm-add-btns {
+    display: flex;
+    gap: 0.5rem;
+}

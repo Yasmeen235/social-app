@@ -1,0 +1,76 @@
+<div class="page-wrapper all-friends-page home-container">
+    <div class="home-feed-col" style="max-width: 1000px; margin: 0 auto; flex: none; width: 100%;">
+
+        <button class="back-link" (click)="goBack()">
+            <lucide-icon name="arrow-left" [size]="18"></lucide-icon> Back to feed
+        </button>
+
+        <div class="card all-friends-card">
+            <div class="af-header">
+                <div class="af-title">
+                    <lucide-icon name="users" [size]="24"></lucide-icon>
+                    <h2>All Suggested Friends</h2>
+                </div>
+                <span class="af-count" *ngIf="total > 0">{{ total }}</span>
+            </div>
+
+            <div class="af-search">
+                <lucide-icon name="search" [size]="16" class="af-search-icon"></lucide-icon>
+                <input type="text" placeholder="Search by name or username..." [(ngModel)]="searchQuery" />
+            </div>
+
+            <div class="af-grid" *ngIf="loading">
+                <div *ngFor="let _ of dummyArray" class="af-user-card skeleton-card">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-info">
+                        <div class="skeleton-line" style="width: 70%;"></div>
+                        <div class="skeleton-line" style="width: 40%;"></div>
+                    </div>
+                    <div class="skeleton-btn"></div>
+                </div>
+            </div>
+
+            <ng-container *ngIf="!loading">
+                <div class="af-empty" *ngIf="filteredUsers.length === 0">
+                    <lucide-icon name="users" [size]="48" color="var(--border-color)"></lucide-icon>
+                    <h3>No users found</h3>
+                    <p>Try adjusting your search query</p>
+                </div>
+
+                <div class="af-grid" *ngIf="filteredUsers.length > 0">
+                    <div class="af-user-card" *ngFor="let u of filteredUsers">
+                        <div class="af-user-left">
+                            <img *ngIf="u.photo" [src]="u.photo" [alt]="u.name" class="af-avatar" />
+                            <div *ngIf="!u.photo" class="af-avatar-initial">{{ getInitial(u.name) }}</div>
+
+                            <div class="af-user-info">
+                                <span class="af-user-name">{{ u.name }}</span>
+                                <span class="af-user-sub">{{ u.username ? '@' + u.username : u.role || 'route user'
+                                    }}</span>
+                                <div class="af-stats">
+                                    <span class="af-stat-badge">
+                                        {{ u.followersCount ?? u.followers?.length ?? 0 }} followers
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="sf-follow-btn" [ngClass]="{'sf-following': followingMap[u._id]}"
+                            (click)="handleFollow(u._id)">
+                            <span *ngIf="followingMap[u._id]">Following</span>
+                            <span *ngIf="!followingMap[u._id]" style="display:flex;align-items:center;gap:4px">
+                                <lucide-icon name="user-plus" [size]="14"></lucide-icon> Follow
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <button *ngIf="hasMore && !searchQuery" class="af-load-more" (click)="loadMore()"
+                    [disabled]="loadingMore">
+                    <span *ngIf="loadingMore" class="spinner" style="width: 18px; height: 18px;"></span>
+                    <span *ngIf="!loadingMore">Load more users</span>
+                </button>
+            </ng-container>
+        </div>
+    </div>
+</div>

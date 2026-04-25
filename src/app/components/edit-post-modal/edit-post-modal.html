@@ -1,0 +1,25 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="create-post-modal">
+        <div class="cpm-header">
+            <h2 class="cpm-title">Edit Post</h2>
+            <button class="likes-modal-close" (click)="closeModal.emit()">
+                <lucide-icon name="x" [size]="20"></lucide-icon>
+            </button>
+        </div>
+
+        <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+            <div class="cpm-body">
+                <textarea formControlName="body" class="cpm-textarea" placeholder="What's on your mind?" rows="4"
+                    autofocus></textarea>
+            </div>
+
+            <div class="cpm-footer" style="justify-content: flex-end; gap: 1rem">
+                <button type="button" class="btn btn-secondary" (click)="closeModal.emit()">Cancel</button>
+                <button type="submit" class="btn btn-primary" [disabled]="editForm.invalid || isSubmitting">
+                    <span *ngIf="isSubmitting" class="spinner"></span>
+                    <span *ngIf="!isSubmitting">Save</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

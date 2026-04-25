@@ -1,0 +1,24 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-box cm-box">
+        <div class="cm-icon-bg">
+            <lucide-icon name="alert-triangle" [size]="36" color="var(--error)"></lucide-icon>
+        </div>
+
+        <h2 class="cm-title">{{ title || 'Are you sure?' }}</h2>
+
+        <p class="cm-message">
+            {{ message }}
+        </p>
+
+        <div class="cm-actions">
+            <button class="cm-btn-cancel" (click)="cancel.emit()" [disabled]="isProcessing">
+                Cancel
+            </button>
+
+            <button class="cm-btn-confirm" (click)="confirm.emit()" [disabled]="isProcessing" id="confirm-delete-btn">
+                <span *ngIf="isProcessing" class="spinner cm-spinner"></span>
+                <span *ngIf="!isProcessing">Delete</span>
+            </button>
+        </div>
+    </div>
+</div>

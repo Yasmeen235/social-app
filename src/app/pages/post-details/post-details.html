@@ -1,0 +1,188 @@
+<div class="post-details-page" *ngIf="loading">
+    <div class="post-details-container">
+        <app-skeletons type="post"></app-skeletons>
+        <div class="comments-section">
+            <app-skeletons type="comment"></app-skeletons>
+            <app-skeletons type="comment"></app-skeletons>
+        </div>
+    </div>
+</div>
+
+<div class="post-details-page" *ngIf="error || (!loading && !post)">
+    <div class="post-details-container">
+        <div class="card text-center" style="padding: 3rem">
+            <h3 style="color: var(--error); margin-bottom: 1rem">{{ error || 'Post not found' }}</h3>
+            <button class="btn btn-primary" (click)="goBack()">Back to Feed</button>
+        </div>
+    </div>
+</div>
+
+<div class="post-details-page" *ngIf="!loading && post">
+    <div class="post-details-container">
+
+        <button class="back-btn" (click)="goBack()">
+            <lucide-icon name="arrow-left" [size]="18"></lucide-icon> Back to Feed
+        </button>
+
+        <!-- Post Card -->
+        <div class="post-detail-card">
+            <div class="pd-post-header">
+                <div class="pd-author">
+                    <div class="pd-avatar">
+                        <img *ngIf="post.user?.photo" [src]="post.user.photo" [alt]="post.user?.name" />
+                        <span *ngIf="!post.user?.photo">{{ getInitial(post.user?.name) }}</span>
+                    </div>
+                    <div class="pd-author-info">
+                        <h4>{{ post.user?.name || 'User' }}</h4>
+                        <span>
+                            @{{ post.user?.username || 'user' }} · {{ getRelativeTime(post.createdAt) }}
+                            <span class="pd-privacy-badge" *ngIf="post.privacy">
+                                &nbsp;·&nbsp;
+                                <lucide-icon
+                                    [name]="post.privacy === 'public' ? 'globe' : post.privacy === 'followers' ? 'users' : 'lock'"
+                                    [size]="11"></lucide-icon>
+                                &nbsp;{{ post.privacy === 'public' ? 'Public' : post.privacy === 'followers' ?
+                                'Followers' : 'Only me' }}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+
+                <div style="position: relative" *ngIf="isOwner">
+                    <button class="pd-more-btn" (click)="showOptionsMenu = !showOptionsMenu">
+                        <lucide-icon name="more-horizontal" [size]="20"></lucide-icon>
+                    </button>
+                    <div class="pd-options-menu" *ngIf="showOptionsMenu">
+                        <button (click)="showOptionsMenu = false; showEdit = true">Edit Post</button>
+                        <button class="text-danger" (click)="showOptionsMenu = false; showDeleteConfirm = true">Delete
+                            Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pd-post-body">
+                <p class="pd-post-text" *ngIf="post.body">{{ post.body }}</p>
+            </div>
+
+            <div class="pd-post-image" *ngIf="post.image">
+                <img [src]="post.image" alt="Post" />
+            </div>
+
+            <div class="pd-post-footer">
+                <div class="pd-footer-left">
+                    <button class="pd-action-btn" [ngClass]="{'pd-liked': isLiked}" (click)="handleLikePost()">
+                        <lucide-icon name="thumbs-up" [size]="18" [attr.fill]="isLiked ? 'var(--primary)' : 'none'"
+                            [color]="isLiked ? 'var(--primary)' : 'currentColor'"></lucide-icon>
+                        <span>{{ likesCount }} <ng-container *ngIf="likesCount === 1">Like</ng-container><ng-container
+                                *ngIf="likesCount !== 1">Likes</ng-container></span>
+                    </button>
+                    <button class="pd-action-btn" (click)="likesCount > 0 && showLikesModal = true"
+                        [style.cursor]="likesCount > 0 ? 'pointer' : 'default'"
+                        [style.opacity]="likesCount > 0 ? 1 : 0.6">
+                        <lucide-icon name="message-square" [size]="18" color="var(--primary)"></lucide-icon>
+                        <span>{{ comments.length }} Comments</span>
+                    </button>
+                </div>
+                <div class="pd-footer-right">
+                    <button class="pd-action-btn" (click)="showShareModal = true">
+                        <lucide-icon name="share-2" [size]="18"></lucide-icon> Share
+                    </button>
+                    <button class="pd-action-btn" [ngClass]="{'pd-saved': isSaved}" (click)="handleSavePost()">
+                        <lucide-icon [name]="isSaved ? 'bookmark-check' : 'bookmark'" [size]="18"
+                            [color]="isSaved ? 'var(--primary)' : 'currentColor'"></lucide-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discussions -->
+        <div class="discussions-section">
+            <div class="discussions-header">
+                <h2>Discussions <span class="discussion-count">{{ comments.length }}</span></h2>
+                <span class="sort-label">Sort by: Trending ▾</span>
+            </div>
+
+            <form class="add-comment-box" (submit)="handleCreateComment($event)">
+                <div class="add-comment-inner">
+                    <div class="add-comment-avatar">
+                        <img *ngIf="auth.user?.photo" [src]="auth.user?.photo" [alt]="auth.user?.name" />
+                        <span *ngIf="!auth.user?.photo">{{ getInitial(auth.user?.name) }}</span>
+                    </div>
+                    <textarea class="comment-input-field" placeholder="Add a thoughtful comment..."
+                        [(ngModel)]="newComment" name="newCommentText" [disabled]="postingComment" rows="1"
+                        (input)="autoGrow($event)"></textarea>
+                </div>
+                <div class="add-comment-actions">
+                    <div class="comment-tools">
+                        <button type="button" class="comment-tool-btn"><lucide-icon name="smile"
+                                [size]="18"></lucide-icon></button>
+                        <button type="button" class="comment-tool-btn"><lucide-icon name="image"
+                                [size]="18"></lucide-icon></button>
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="border-radius: var(--radius-full); padding: 0.5rem 1.5rem; font-weight: 700"
+                        [disabled]="postingComment || !newComment.trim()">
+                        <span *ngIf="postingComment" class="spinner"></span>
+                        <span *ngIf="!postingComment">Post Comment</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="comments-list">
+                <div class="no-comments" *ngIf="comments.length === 0">
+                    <lucide-icon name="message-square" [size]="32" color="var(--border-color)"></lucide-icon>
+                    <p>No discussions yet. Start the conversation!</p>
+                </div>
+
+                <ng-container *ngIf="comments.length > 0">
+                    <app-comment-card *ngFor="let comment of comments" [comment]="comment" [postId]="postId"
+                        (deleted)="handleCommentDeleted($event)"
+                        (updated)="handleCommentUpdated($event)"></app-comment-card>
+                </ng-container>
+            </div>
+
+            <div class="load-more-btn-wrap" *ngIf="comments.length > 5">
+                <button class="btn btn-secondary" style="border-radius: var(--radius-full)">
+                    Load more discussions ▾
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <app-edit-post-modal *ngIf="showEdit" [post]="post" (closeModal)="showEdit = false"
+        (postUpdated)="handlePostUpdated($event)"></app-edit-post-modal>
+
+    <app-confirm-modal *ngIf="showDeleteConfirm" title="Delete this post?"
+        message="This action cannot be undone. Are you sure you want to permanently remove this post?"
+        (confirm)="handleDeletePost()" (cancel)="showDeleteConfirm = false"></app-confirm-modal>
+
+    <!-- Likes Modal -->
+    <div class="modal-overlay" *ngIf="showLikesModal" (click)="showLikesModal = false">
+        <div class="likes-modal" (click)="$event.stopPropagation()">
+            <div class="likes-modal-header">
+                <h3><lucide-icon name="thumbs-up" [size]="18" style="color: var(--primary)"></lucide-icon> People who
+                    liked this</h3>
+                <button class="likes-modal-close" (click)="showLikesModal = false"><lucide-icon name="x"
+                        [size]="18"></lucide-icon></button>
+            </div>
+            <div class="likes-modal-body">
+                <div *ngFor="let liker of post.likes || []" class="liker-item">
+                    <div class="liker-avatar">
+                        <img *ngIf="liker.photo" [src]="liker.photo" [alt]="liker.name" />
+                        <span *ngIf="!liker.photo">{{ getInitial(liker.name) }}</span>
+                    </div>
+                    <div class="liker-info">
+                        <span class="liker-name">{{ liker.name || 'User' }}</span>
+                        <span class="liker-username" *ngIf="liker.username">@{{ liker.username }}</span>
+                    </div>
+                </div>
+                <p class="likes-empty" *ngIf="!post.likes || post.likes.length === 0">No likes yet!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <app-share-modal *ngIf="showShareModal" [post]="post" (closeModal)="showShareModal = false"
+        (shared)="handleShareSuccess($event)"></app-share-modal>
+</div>

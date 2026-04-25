@@ -1,0 +1,84 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="create-post-modal">
+        <div class="cpm-header">
+            <h2 class="cpm-title">Create Post</h2>
+            <button class="likes-modal-close" (click)="closeModal.emit()"><lucide-icon name="x"
+                    [size]="20"></lucide-icon></button>
+        </div>
+
+        <div class="cpm-author-row">
+            <div class="cpm-author-avatar">
+                <img *ngIf="auth.user?.photo" [src]="auth.user.photo" [alt]="auth.user.name" />
+                <span *ngIf="!auth.user?.photo">{{ getInitial(auth.user?.name) }}</span>
+            </div>
+            <div class="cpm-author-info">
+                <span class="cpm-author-name">{{ auth.user?.name || 'You' }}</span>
+
+                <div class="cpm-privacy-wrap" style="position: relative">
+                    <button type="button" class="cpm-privacy-btn" (click)="showPrivacyMenu = !showPrivacyMenu">
+                        <lucide-icon [name]="selectedPrivacy.iconSrc" [size]="15"></lucide-icon>
+                        <span>{{ selectedPrivacy.label }}</span>
+                        <lucide-icon name="chevron-down" [size]="13"></lucide-icon>
+                    </button>
+                    <div class="cpm-privacy-menu" *ngIf="showPrivacyMenu">
+                        <p class="cpm-privacy-menu-title">Who can see your post?</p>
+                        <button *ngFor="let opt of privacyOptions" type="button" class="cpm-privacy-option"
+                            [ngClass]="{'selected': privacy === opt.value}" (click)="selectPrivacy(opt.value)">
+                            <span class="cpm-privacy-opt-icon"><lucide-icon [name]="opt.iconSrc"
+                                    [size]="15"></lucide-icon></span>
+                            <span class="cpm-privacy-opt-text">
+                                <span class="cpm-privacy-opt-label">{{ opt.label }}</span>
+                                <span class="cpm-privacy-opt-sub">{{ opt.sub }}</span>
+                            </span>
+                            <span class="cpm-privacy-check" *ngIf="privacy === opt.value">✓</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+            <div class="cpm-body">
+                <textarea formControlName="body" class="cpm-textarea"
+                    [placeholder]="'What is on your mind, ' + firstName + '?'" rows="4" autofocus></textarea>
+
+                <div class="cpm-emojis-container" *ngIf="showEmojiPicker">
+                    <button *ngFor="let e of commonEmojis" type="button" class="btn-emoji" (click)="addEmoji(e)">
+                        {{ e }}
+                    </button>
+                    <button type="button" class="btn-emoji-close" (click)="showEmojiPicker = false">×</button>
+                </div>
+
+                <div class="cpm-image-preview" *ngIf="imagePreview">
+                    <img [src]="imagePreview" alt="Preview" />
+                    <button type="button" class="cpm-remove-img" (click)="removeImage()">
+                        <lucide-icon name="x" [size]="16"></lucide-icon>
+                    </button>
+                </div>
+            </div>
+
+            <div class="cpm-add-row">
+                <span class="cpm-add-label">Add to your post</span>
+                <div class="cpm-add-btns">
+                    <button type="button" class="cpm-add-btn" (click)="fileInput.click()" title="Photo/Video">
+                        <lucide-icon name="image" [size]="22" color="#10b981"></lucide-icon>
+                    </button>
+                    <button type="button" class="cpm-add-btn" (click)="showEmojiPicker = !showEmojiPicker"
+                        title="Feeling/Activity">
+                        <lucide-icon name="smile" [size]="22" color="#f59e0b"></lucide-icon>
+                    </button>
+                </div>
+                <input #fileInput type="file" accept="image/*" (change)="handleImageChange($event)"
+                    style="display: none" />
+            </div>
+
+            <div class="cpm-footer">
+                <button type="submit" class="btn btn-primary cpm-submit-btn"
+                    [disabled]="isSubmitting || !postForm.get('body')?.value?.trim()">
+                    <span *ngIf="isSubmitting" class="spinner"></span>
+                    <span *ngIf="!isSubmitting">Post</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

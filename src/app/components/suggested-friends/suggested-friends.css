@@ -1,0 +1,325 @@
+.sf-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 2rem;
+}
+
+.sf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.sf-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.sf-title svg {
+    color: var(--primary);
+}
+
+.sf-count-badge {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+}
+
+.sf-search-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.sf-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.sf-search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: var(--bg-main);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.sf-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.sf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: calc(60vh);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.sf-list::-webkit-scrollbar {
+    width: 3px;
+}
+
+.sf-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sf-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.sf-user-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: white;
+    transition: all 0.2s;
+}
+
+.sf-user-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Flex layout inside card */
+.sf-user-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+}
+
+.sf-avatar-wrap {
+    flex-shrink: 0;
+}
+
+.sf-avatar,
+.sf-avatar-initial {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sf-avatar-initial {
+    background: var(--primary-light, #e0e7ff);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.sf-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* for text truncation */
+    grid-column: 2 / 4;
+    /* span to the end for the first row of design */
+    margin-bottom: 0.5rem;
+}
+
+/* Or redesign based on screenshot: 
+   Avatar and name/username in row.
+   Followers/mutual below.
+   Follow button on the right of name.
+*/
+
+.sf-user-item {
+    display: block;
+    /* revert grid */
+}
+
+.sf-user-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.sf-user-item-left {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.sf-user-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+.sf-user-sub {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+.sf-user-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sf-followers-badge,
+.sf-mutual-badge {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+}
+
+.sf-mutual-badge {
+    background: #e0e7ff;
+    color: var(--primary);
+}
+
+.sf-follow-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #e0e7ff;
+    color: var(--primary);
+    border: none;
+}
+
+.sf-follow-btn:hover {
+    background: #c7d2fe;
+}
+
+.sf-follow-btn.sf-following {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.sf-follow-btn.sf-following:hover {
+    background: var(--bg-hover);
+    color: var(--error);
+}
+
+.sf-view-more {
+    width: 100%;
+    padding: 0.875rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: white;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+}
+
+.sf-view-more:hover {
+    background: var(--bg-hover);
+}
+
+.sf-empty {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Skeletons */
+.sf-skeleton-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+}
+
+.sf-skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.sf-skeleton-info {
+    flex: 1;
+}
+
+.sf-skeleton-line {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.sf-skeleton-name {
+    width: 60%;
+    margin-bottom: 0.5rem;
+}
+
+.sf-skeleton-sub {
+    width: 40%;
+}
+
+.sf-skeleton-btn {
+    width: 70px;
+    height: 30px;
+    border-radius: var(--radius-full);
+    background: #e2e8f0;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}

@@ -1,0 +1,562 @@
+/* ═══════════════════════════════════════
+   PROFILE PAGE
+═══════════════════════════════════════ */
+.profile-page-wrapper {
+    min-height: 100vh;
+    background: var(--bg-base);
+}
+
+.profile-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ═══════════════════════════════════════
+   MAIN PROFILE CARD
+═══════════════════════════════════════ */
+.profile-main-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    /* keeps cover corners + card shape */
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+    border: 1px solid var(--border-color);
+}
+
+/* ── Cover ── */
+.profile-cover {
+    height: 150px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-cover-gradient {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e3a5f 0%, #2d6a8a 50%, #1a3a5c 100%);
+}
+
+.profile-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-add-cover-btn {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(20, 20, 30, 0.65);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.15s;
+}
+
+.profile-add-cover-btn:hover {
+    background: rgba(20, 20, 30, 0.9);
+}
+
+/* ── Info Row  ─────────────────────────
+   Avatar sits in a white band that starts
+   BELOW the cover. Avatar uses margin-top
+   to climb visually into the cover.
+   ─────────────────────────────────────── */
+.profile-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.5rem 2rem 1.25rem;
+    background: var(--bg-surface);
+    /* explicit white background */
+}
+
+/* ── Avatar + name side by side ── */
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-avatar-wrap {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 4px solid var(--bg-surface);
+    background: var(--primary-light);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    /* pull avatar UP into the cover */
+    margin-top: -52px;
+}
+
+.profile-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar-initial {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.profile-avatar-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.profile-avatar-wrap:hover .profile-avatar-overlay,
+.profile-avatar-wrap.uploading .profile-avatar-overlay {
+    opacity: 1;
+}
+
+/* Name block is fully on white → always visible */
+.profile-name-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.profile-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.profile-username {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ── Stats Row (right side of info row) ── */
+.profile-stats-row {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.profile-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-hover);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.55rem 1.1rem;
+    min-width: 95px;
+    gap: 0.15rem;
+}
+
+.profile-stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.profile-stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+/* ── Bottom Row: About + Count Cards ── */
+.profile-bottom-row {
+    display: flex;
+    gap: 1rem;
+    padding: 0 2rem 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* About */
+.profile-about-card {
+    flex: 1;
+    min-width: 220px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    background: var(--bg-hover);
+}
+
+.profile-about-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 0 0 0.75rem;
+}
+
+.profile-about-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.profile-about-item svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* Count Cards (MY POSTS / SAVED POSTS) */
+.profile-quick-counts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 200px;
+}
+
+.profile-count-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-hover);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-align: left;
+    width: 100%;
+}
+
+.profile-count-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.profile-count-card.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.profile-count-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+    display: block;
+}
+
+.profile-count-card.active .profile-count-label {
+    color: var(--primary);
+}
+
+.profile-count-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: block;
+    line-height: 1;
+}
+
+/* Card Footer row (logout) */
+.profile-card-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 0.65rem 2rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.profile-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--error);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-full);
+    transition: background 0.15s;
+}
+
+.profile-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+/* ═══════════════════════════════════════
+   TABS + FEED CARD
+═══════════════════════════════════════ */
+.profile-tabs-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border-color);
+}
+
+/* Tabs bar */
+.profile-tabs-bar {
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-surface);
+}
+
+.profile-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.profile-tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.profile-tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.profile-tab-count {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-full);
+    min-width: 22px;
+    text-align: center;
+}
+
+/* Feed */
+.profile-feed {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* empty state */
+.profile-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.profile-empty svg {
+    color: var(--border-color);
+}
+
+/* ═══════════════════════════════════════
+   SECURITY CARD
+═══════════════════════════════════════ */
+.profile-security-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border-color);
+}
+
+.security-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.security-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(245, 158, 11, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.security-header h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.15rem;
+}
+
+.security-header p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.security-form .form-input {
+    background: var(--bg-base);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 700px) {
+    .profile-container {
+        padding: 0 0 3rem;
+    }
+
+    .profile-main-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .profile-cover {
+        border-radius: 0;
+    }
+
+    .profile-info-row {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 1.25rem 1rem;
+    }
+
+    .profile-stats-row {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .profile-stat-card {
+        flex: 1;
+        min-width: 72px;
+    }
+
+    .profile-bottom-row {
+        padding: 0 1.25rem 1.25rem;
+        flex-direction: column;
+    }
+
+    .profile-quick-counts {
+        min-width: unset;
+        flex-direction: row;
+    }
+
+    .profile-count-card {
+        flex: 1;
+    }
+
+    .profile-tabs-card,
+    .profile-security-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .profile-security-card {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+/* ── Legacy helpers (kept for other page refs) ── */
+.stat-unit h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.stat-unit span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.profile-sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.view-mode-toggle {
+    display: flex;
+    background: var(--bg-hover);
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+}
+
+.toggle-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.toggle-btn.active {
+    background: white;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}

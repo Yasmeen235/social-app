@@ -1,0 +1,117 @@
+<div class="comment-item">
+    <!-- Avatar -->
+    <div class="comment-avatar">
+        <img *ngIf="creator.photo" [src]="creator.photo" [alt]="creator.name" />
+        <span *ngIf="!creator.photo">{{ getInitial(creator.name) }}</span>
+    </div>
+
+    <!-- Content -->
+    <div class="comment-content-col">
+        <div class="comment-bubble">
+            <div class="comment-meta-row">
+                <span class="comment-author-name">{{ creator.name || 'User' }}</span>
+                <div class="comment-owner-actions" *ngIf="isOwner && !isEditing">
+                    <button class="comment-icon-btn" (click)="startEdit()" title="Edit">
+                        <lucide-icon name="pencil" [size]="13"></lucide-icon>
+                    </button>
+                    <button class="comment-icon-btn text-danger" (click)="showConfirm = true" title="Delete">
+                        <lucide-icon name="trash-2" [size]="13"></lucide-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Edit Form -->
+            <form *ngIf="isEditing" class="comment-edit-form" (ngSubmit)="handleUpdate()">
+                <textarea class="comment-edit-input" [(ngModel)]="editContent" name="editContent"
+                    [disabled]="isUpdating" autofocus rows="2"></textarea>
+                <div class="comment-edit-actions">
+                    <button type="button" class="btn btn-ghost"
+                        style="padding: 0.35rem 0.85rem; font-size: 0.82rem; border-radius: var(--radius-full)"
+                        (click)="cancelEdit()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary"
+                        style="padding: 0.35rem 1rem; font-size: 0.82rem; border-radius: var(--radius-full)"
+                        [disabled]="isUpdating || !editContent.trim()">
+                        <span *ngIf="isUpdating" class="spinner" style="width: 14px; height: 14px"></span>
+                        <span *ngIf="!isUpdating">Save</span>
+                    </button>
+                </div>
+            </form>
+
+            <p *ngIf="!isEditing" class="comment-text">{{ comment.content }}</p>
+        </div>
+
+        <!-- Footer: time + actions -->
+        <div class="comment-footer-row" *ngIf="!isEditing">
+            <span class="comment-time">{{ formatTime(comment.createdAt) }}</span>
+            <button class="comment-reaction-btn" [ngClass]="{'liked': isLiked}" (click)="handleCommentLike()">
+                <lucide-icon name="heart" [size]="13" [attr.fill]="isLiked ? 'var(--error)' : 'none'"
+                    [color]="isLiked ? 'var(--error)' : 'currentColor'"></lucide-icon>
+                <span>{{ likesCount > 0 ? likesCount : 'Like' }}</span>
+            </button>
+            <button class="comment-reaction-btn" (click)="showReplyBox = !showReplyBox">
+                <lucide-icon name="corner-up-left" [size]="13"></lucide-icon> Reply
+            </button>
+            <button *ngIf="replies.length > 0" class="comment-reaction-btn" (click)="showReplies = !showReplies">
+                <lucide-icon [name]="showReplies ? 'chevron-up' : 'chevron-down'" [size]="13"></lucide-icon>
+                {{ replies.length }} {{ replies.length === 1 ? 'reply' : 'replies' }}
+            </button>
+        </div>
+
+        <!-- Reply Input Box -->
+        <form *ngIf="showReplyBox" class="reply-form" (ngSubmit)="handlePostReply($event)">
+            <div class="reply-input-wrap">
+                <div class="reply-mini-avatar">
+                    <img *ngIf="auth.user?.photo" [src]="auth.user.photo" [alt]="auth.user.name" />
+                    <span *ngIf="!auth.user?.photo">{{ getInitial(auth.user?.name) }}</span>
+                </div>
+                <input class="reply-input" [placeholder]="'Reply to ' + (creator.name || 'comment') + '...'"
+                    [(ngModel)]="replyText" name="replyText" [disabled]="postingReply" autofocus />
+                <button type="submit" class="reply-send-btn" [disabled]="postingReply || !replyText.trim()">
+                    <span *ngIf="postingReply" class="spinner" style="width: 14px; height: 14px"></span>
+                    <lucide-icon *ngIf="!postingReply" name="send" [size]="15"></lucide-icon>
+                </button>
+            </div>
+        </form>
+
+        <!-- Replies List -->
+        <div *ngIf="showReplies && replies.length > 0" class="replies-list">
+            <div *ngFor="let reply of replies" class="reply-item">
+                <div class="comment-avatar reply-avatar">
+                    <img *ngIf="reply.commentCreator?.photo || reply.user?.photo"
+                        [src]="reply.commentCreator?.photo || reply.user?.photo" />
+                    <span *ngIf="!(reply.commentCreator?.photo || reply.user?.photo)">{{ getReplyInitial(reply)
+                        }}</span>
+                </div>
+                <div class="comment-content-col">
+                    <div class="reply-bubble">
+                        <span class="comment-author-name">{{ reply.commentCreator?.name || reply.user?.name || 'User'
+                            }}</span>
+                        <p class="comment-text">{{ reply.content }}</p>
+                    </div>
+                    <div class="comment-footer-row">
+                        <span class="comment-time">{{ formatTime(reply.createdAt) }}</span>
+                        <button class="comment-reaction-btn" [ngClass]="{'liked': hasLikedReply(reply)}"
+                            (click)="handleReplyLike(reply)">
+                            <lucide-icon name="heart" [size]="13"
+                                [attr.fill]="hasLikedReply(reply) ? 'var(--error)' : 'none'"
+                                [color]="hasLikedReply(reply) ? 'var(--error)' : 'currentColor'"></lucide-icon>
+                            <span>{{ (reply.likes?.length > 0) ? reply.likes.length : 'Like' }}</span>
+                        </button>
+                        <button *ngIf="isReplyOwner(reply)" class="comment-reaction-btn text-danger"
+                            (click)="confirmDeleteReply(reply._id)">
+                            <lucide-icon name="trash-2" [size]="13"></lucide-icon> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-confirm-modal *ngIf="showConfirm" title="Delete this comment?" message="This action cannot be undone."
+    (confirm)="handleDelete()" (cancel)="showConfirm = false"></app-confirm-modal>
+
+<app-confirm-modal *ngIf="showConfirmReplyDelete" title="Delete reply?" message="This action cannot be undone."
+    (confirm)="handleDeleteReply()" (cancel)="showConfirmReplyDelete = false"></app-confirm-modal>

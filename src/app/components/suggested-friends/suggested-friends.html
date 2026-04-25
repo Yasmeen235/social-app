@@ -1,0 +1,81 @@
+<div *ngIf="loading; else contentTpl" class="sf-card">
+    <div class="sf-header">
+        <div class="sf-title">
+            <lucide-icon name="users" [size]="18"></lucide-icon>
+            <span>Suggested Friends</span>
+        </div>
+    </div>
+
+    <div *ngFor="let _ of dummyArray" class="sf-skeleton-item">
+        <div class="sf-skeleton-avatar"></div>
+        <div class="sf-skeleton-info">
+            <div class="sf-skeleton-line sf-skeleton-name"></div>
+            <div class="sf-skeleton-line sf-skeleton-sub"></div>
+        </div>
+        <div class="sf-skeleton-btn"></div>
+    </div>
+</div>
+
+<ng-template #contentTpl>
+    <div class="sf-card">
+        <!-- Header -->
+        <div class="sf-header">
+            <div class="sf-title">
+                <lucide-icon name="users" [size]="18"></lucide-icon>
+                <span>Suggested Friends</span>
+            </div>
+            <span *ngIf="total > 0" class="sf-count-badge">{{ total }}</span>
+        </div>
+
+        <!-- Search -->
+        <div class="sf-search-wrap">
+            <lucide-icon name="search" [size]="14" class="sf-search-icon"></lucide-icon>
+            <input type="text" placeholder="Search friends..." class="sf-search-input" [(ngModel)]="searchQuery" />
+        </div>
+
+        <!-- Users List -->
+        <div class="sf-list">
+            <p *ngIf="filteredUsers.length === 0" class="sf-empty">No suggestions available</p>
+
+            <div *ngFor="let u of filteredUsers" class="sf-user-item">
+                <!-- Avatar -->
+                <div class="sf-avatar-wrap">
+                    <img *ngIf="u.photo" [src]="u.photo" [alt]="u.name" class="sf-avatar" />
+                    <div *ngIf="!u.photo" class="sf-avatar-initial">
+                        {{ getInitial(u.name) }}
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="sf-user-info">
+                    <span class="sf-user-name">{{ u.name }}</span>
+                    <span class="sf-user-sub">
+                        {{ u.username ? '@' + u.username : u.role || 'route user' }}
+                    </span>
+                    <span class="sf-followers">
+                        {{ u.followersCount ?? u.followers?.length ?? 0 }} followers
+                        <span *ngIf="(u.mutualFollowersCount > 0 || u.mutualFriends > 0)" class="sf-mutual">
+                            &nbsp;&middot; {{ u.mutualFollowersCount ?? u.mutualFriends }} mutual
+                        </span>
+                    </span>
+                </div>
+
+                <!-- Follow Button -->
+                <button class="sf-follow-btn" [ngClass]="{'sf-following': followingMap[u._id]}"
+                    (click)="handleFollow(u._id)">
+                    <ng-container *ngIf="followingMap[u._id]; else followTpl">
+                        Following
+                    </ng-container>
+                    <ng-template #followTpl>
+                        <lucide-icon name="user-plus" [size]="13"></lucide-icon> Follow
+                    </ng-template>
+                </button>
+            </div>
+        </div>
+
+        <!-- View More -->
+        <button class="sf-view-more" (click)="viewMore()">
+            View more
+        </button>
+    </div>
+</ng-template>

@@ -1,0 +1,165 @@
+<div class="profile-page-wrapper">
+    <div class="profile-container">
+
+        <!-- PROFILE CARD -->
+        <div class="profile-main-card">
+            <!-- Cover -->
+            <div class="profile-cover">
+                <img *ngIf="coverImage" [src]="coverImage" alt="Cover" class="profile-cover-img" />
+                <div *ngIf="!coverImage" class="profile-cover-gradient"></div>
+
+                <button class="profile-add-cover-btn" (click)="coverRef.click()" [disabled]="uploadingCover">
+                    <lucide-icon name="image" [size]="15"></lucide-icon>
+                    {{ uploadingCover ? 'Uploading...' : 'Add cover' }}
+                </button>
+                <input #coverRef type="file" accept="image/*" style="display: none;"
+                    (change)="handleCoverChange($event)" />
+            </div>
+
+            <div class="profile-info-row">
+                <!-- Avatar & Name -->
+                <div class="profile-identity">
+                    <div class="profile-avatar-wrap" [ngClass]="{'uploading': uploadingPhoto}">
+                        <img *ngIf="auth.user?.photo" [src]="auth.user?.photo" [alt]="auth.user?.name" />
+                        <div *ngIf="!auth.user?.photo" class="profile-avatar-initial">{{ getInitial(auth.user?.name) }}
+                        </div>
+
+                        <div class="profile-avatar-overlay" (click)="photoRef.click()">
+                            <lucide-icon name="camera" [size]="18"></lucide-icon>
+                        </div>
+                        <input #photoRef type="file" accept="image/*" style="display: none;"
+                            (change)="handlePhotoChange($event)" />
+                    </div>
+
+                    <div class="profile-name-block">
+                        <h1 class="profile-name">{{ auth.user?.name }}</h1>
+                        <span class="profile-username">@{{ username }}</span>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="profile-stats-row">
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-label">FOLLOWERS</span>
+                        <span class="profile-stat-value">{{ followersCount }}</span>
+                    </div>
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-label">FOLLOWING</span>
+                        <span class="profile-stat-value">{{ followingCount }}</span>
+                    </div>
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-label">BOOKMARKS</span>
+                        <span class="profile-stat-value">{{ bookmarksCount }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="profile-bottom-row">
+                <div class="profile-about-card">
+                    <h4 class="profile-about-title">About</h4>
+                    <div class="profile-about-item">
+                        <lucide-icon name="mail" [size]="15"></lucide-icon>
+                        <span>{{ auth.user?.email || 'example@admin.com' }}</span>
+                    </div>
+                    <div class="profile-about-item">
+                        <lucide-icon name="users" [size]="15"></lucide-icon>
+                        <span>Active on Route Posts</span>
+                    </div>
+                </div>
+
+                <div class="profile-quick-counts">
+                    <button class="profile-count-card" [ngClass]="{'active': activeTab === 'posts'}"
+                        (click)="switchTab('posts')">
+                        <span class="profile-count-label">MY POSTS</span>
+                        <span class="profile-count-value">{{ loadingPosts ? '...' : myPosts.length }}</span>
+                    </button>
+                    <button class="profile-count-card" [ngClass]="{'active': activeTab === 'saved'}"
+                        (click)="switchTab('saved')">
+                        <span class="profile-count-label">SAVED POSTS</span>
+                        <span class="profile-count-value">{{ loadingSaved ? '...' : bookmarksCount }}</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-card-footer">
+                <button class="profile-logout-btn" (click)="handleLogout()">
+                    <lucide-icon name="log-out" [size]="16"></lucide-icon> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- TABS + POSTS -->
+        <div class="profile-tabs-card" #tabsRef>
+            <div class="profile-tabs-bar">
+                <button class="profile-tab-btn" [ngClass]="{'active': activeTab === 'posts'}"
+                    (click)="switchTab('posts')">
+                    <lucide-icon name="file-text" [size]="15"></lucide-icon> My Posts
+                </button>
+                <button class="profile-tab-btn" [ngClass]="{'active': activeTab === 'saved'}"
+                    (click)="switchTab('saved')">
+                    <lucide-icon name="bookmark" [size]="15"></lucide-icon> Saved
+                </button>
+                <span class="profile-tab-count">{{ displayedPosts.length }}</span>
+            </div>
+
+            <div class="profile-feed">
+                <ng-container *ngIf="isLoading">
+                    <app-skeletons *ngFor="let _ of [1,2]"></app-skeletons>
+                </ng-container>
+
+                <div class="profile-empty" *ngIf="!isLoading && displayedPosts.length === 0">
+                    <ng-container *ngIf="activeTab === 'posts'">
+                        <lucide-icon name="file-text" [size]="36"></lucide-icon>
+                        <p>You haven't posted anything yet.</p>
+                    </ng-container>
+                    <ng-container *ngIf="activeTab === 'saved'">
+                        <lucide-icon name="bookmark" [size]="36"></lucide-icon>
+                        <p>No saved posts yet.</p>
+                    </ng-container>
+                </div>
+
+                <ng-container *ngIf="!isLoading && displayedPosts.length > 0">
+                    <app-post-card *ngFor="let post of displayedPosts" [post]="post"
+                        (deleted)="handlePostDeleted($event)" (updated)="handlePostUpdated($event)"></app-post-card>
+                </ng-container>
+            </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="profile-security-card">
+            <div class="security-header">
+                <div class="security-icon"><lucide-icon name="lock" [size]="20" color="#d97706"></lucide-icon></div>
+                <div>
+                    <h3>Security Settings</h3>
+                    <p>Update your password to keep your account secure.</p>
+                </div>
+            </div>
+
+            <form [formGroup]="securityForm" (ngSubmit)="updatePassword()" class="security-form">
+                <div class="form-group">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" formControlName="currentPassword" class="form-input"
+                        placeholder="••••••••" />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" formControlName="password" class="form-input" placeholder="••••••••" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" formControlName="rePassword" class="form-input" placeholder="••••••••" />
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-primary"
+                        [disabled]="securityForm.invalid || securityForm.pending">
+                        Update Password
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,275 @@
+.all-friends-page {
+    padding-top: 2rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: white;
+    color: var(--text-primary);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.back-link:hover {
+    background: #f8fafc;
+    color: var(--primary);
+}
+
+.all-friends-card {
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+}
+
+.af-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.af-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--primary);
+}
+
+.af-title h2 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
+.af-count {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-full);
+}
+
+.af-search {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.af-search-icon {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.af-search input {
+    width: 100%;
+    padding: 1rem 1.25rem 1rem 3rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: #f8fafc;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.af-search input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.af-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.af-user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    background: white;
+    transition: all 0.2s;
+}
+
+.af-user-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transform: translateY(-2px);
+}
+
+.af-user-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+    /* Important for truncation */
+}
+
+.af-avatar,
+.af-avatar-initial {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.af-avatar-initial {
+    background: #e0e7ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.af-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.af-user-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.af-user-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.af-stat-badge {
+    display: inline-block;
+    background: var(--bg-main);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+}
+
+/* Re-use follow btn classes from SuggestedFriends */
+.sf-follow-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #e0e7ff;
+    color: var(--primary);
+    border: none;
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.sf-follow-btn:hover {
+    background: #c7d2fe;
+}
+
+.sf-follow-btn.sf-following {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.sf-follow-btn.sf-following:hover {
+    background: #fee2e2;
+    color: var(--error);
+    border-color: #fecaca;
+}
+
+.af-load-more {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.af-load-more:hover {
+    background: var(--bg-hover);
+}
+
+.af-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.af-empty h3 {
+    margin: 1rem 0 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+}
+
+.af-empty p {
+    color: var(--text-muted);
+}
+
+/* Skeletons */
+.skeleton-card {
+    border-color: #f1f5f9;
+}
+
+.skeleton-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skeleton-line {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-btn {
+    width: 90px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: #e2e8f0;
+    animation: pulse 1.5s infinite ease-in-out;
+}

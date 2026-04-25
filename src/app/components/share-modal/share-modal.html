@@ -1,0 +1,36 @@
+<div class="modal-overlay" (click)="closeModal.emit()">
+    <div class="share-modal-v2" (click)="$event.stopPropagation()">
+        <div class="share-modal-v2-header">
+            <h3>Share post</h3>
+            <button class="likes-modal-close" (click)="closeModal.emit()"><lucide-icon name="x"
+                    [size]="18"></lucide-icon></button>
+        </div>
+        <div class="share-modal-v2-body">
+            <textarea class="share-caption-input" placeholder="Say something about this..."
+                [(ngModel)]="shareCaption" rows="3" autofocus></textarea>
+            <div class="share-post-card-preview">
+                <div class="share-preview-author">
+                    <div class="share-preview-avatar">
+                        <img *ngIf="post?.user?.photo" [src]="post.user.photo" [alt]="post.user.name" />
+                        <span *ngIf="!post?.user?.photo">{{ getInitial(post?.user?.name) }}</span>
+                    </div>
+                    <div class="share-preview-author-info">
+                        <span class="share-preview-name">{{ post?.user?.name || 'User' }}</span>
+                        <span class="share-preview-username">@{{ post?.user?.username || 'user' }}</span>
+                    </div>
+                </div>
+                <p class="share-preview-body" *ngIf="post?.body">
+                    {{ post.body.slice(0, 180) }}{{ post.body.length > 180 ? '…' : '' }}
+                </p>
+                <img *ngIf="post?.image" [src]="post.image" alt="Post" class="share-preview-image" />
+            </div>
+        </div>
+        <div class="share-modal-v2-footer">
+            <button class="share-btn-cancel" (click)="closeModal.emit()">Cancel</button>
+            <button class="share-btn-confirm" (click)="handleShare()" [disabled]="sharing">
+                <span *ngIf="sharing" class="spinner" style="width: 16px; height: 16px"></span>
+                <span *ngIf="!sharing">Share now</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+<ng-container *ngIf="type === 'post'">
+    <div class="post-card" style="padding: var(--space-lg)">
+        <div class="flex items-center gap-3" style="margin-bottom: 1rem">
+            <div class="skeleton" style="width: 44px; height: 44px; border-radius: 50%"></div>
+            <div style="flex: 1">
+                <div class="skeleton" style="height: 14px; width: 40%; margin-bottom: 0.5rem; border-radius: 6px"></div>
+                <div class="skeleton" style="height: 12px; width: 25%; border-radius: 6px"></div>
+            </div>
+        </div>
+        <div class="skeleton" style="height: 14px; width: 95%; margin-bottom: 0.5rem; border-radius: 6px"></div>
+        <div class="skeleton" style="height: 14px; width: 80%; margin-bottom: 0.5rem; border-radius: 6px"></div>
+        <div class="skeleton" style="height: 14px; width: 60%; margin-bottom: 1rem; border-radius: 6px"></div>
+        <div class="skeleton" style="height: 200px; width: 100%; border-radius: 12px"></div>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="type === 'comment'">
+    <div style="display: flex; gap: 0.75rem; padding: 0.75rem 0">
+        <div class="skeleton" style="width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0"></div>
+        <div style="flex: 1">
+            <div class="skeleton" style="height: 12px; width: 30%; margin-bottom: 0.5rem; border-radius: 6px"></div>
+            <div class="skeleton" style="height: 12px; width: 80%; border-radius: 6px"></div>
+        </div>
+    </div>
+</ng-container>

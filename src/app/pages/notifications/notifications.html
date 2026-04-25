@@ -1,0 +1,39 @@
+<div class="page-wrapper notifications-container" *ngIf="loading">
+    <div class="card text-center" style="padding: 4rem">
+        <div class="spinner"></div>
+    </div>
+</div>
+
+<div class="page-wrapper notifications-container" *ngIf="!loading">
+    <div class="notifications-header">
+        <h2>Notifications</h2>
+        <button class="btn btn-ghost" (click)="markAllRead()" *ngIf="hasUnread"
+            style="display: flex; align-items: center; gap: 8px; color: var(--primary)">
+            <lucide-icon name="check-circle" [size]="18"></lucide-icon> Mark all read
+        </button>
+    </div>
+
+    <div class="empty-state card" *ngIf="notifications.length === 0">
+        <div class="empty-state-icon"><lucide-icon name="bell" [size]="32"></lucide-icon></div>
+        <h3>All caught up!</h3>
+        <p>You have no notifications right now. Engage with others to get noticed!</p>
+    </div>
+
+    <div class="notifications-list card" *ngIf="notifications.length > 0">
+        <div *ngFor="let notif of notifications" class="notification-item" [ngClass]="{'unread': !notif.isRead}"
+            (click)="!notif.isRead && markAsRead(notif._id)">
+            <div class="notif-icon-wrapper">
+                <lucide-icon [name]="getIconName(notif.type)" [size]="20" [color]="getIconColor(notif.type)"
+                    [attr.fill]="getIconFill(notif.type)"></lucide-icon>
+            </div>
+            <div class="notif-content">
+                <p>
+                    <strong>{{ notif.user?.name || notif.sender?.name || 'Someone' }}</strong> {{ notif.content ||
+                    'interacted with your profile or posts.' }}
+                </p>
+                <span class="notif-time">{{ notif.createdAt | date:'MMM d, h:mm a' }}</span>
+            </div>
+            <div class="unread-dot" *ngIf="!notif.isRead"></div>
+        </div>
+    </div>
+</div>
